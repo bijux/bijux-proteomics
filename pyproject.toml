@@ -81,7 +81,7 @@ dev = [
   "twine>=6.1.0,<8.0",
 ]
 local-esmfold = [
-  "transformers>=5.0.0rc3",
+  "transformers>=5.25.0",
   "tokenizers>=0.14",
   "einops>=0.7",
 ]
