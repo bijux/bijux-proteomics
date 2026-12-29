@@ -7,6 +7,7 @@
 - Clarify types for observed activity scores and heatmap normalization.
 - Restore the pinned ESMFold model revision and correct atom37 oxygen coordinates.
 - Qualify real ESMFold CPU inference and preserve callback contracts under shared quality checks.
+- Recognize the JSON-formatted shared release workflow in generated-file checks.
 - Adopt the accepted shared workflow and documentation authority.
 
 This file records notable repository-level changes for `bijux-proteomics`.

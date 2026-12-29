@@ -40,4 +40,5 @@ excluded_paths = [
 [[surface]]
 path_glob = ".bijux/shared/bijux-gh/workflows/*.yml"
 marker_kind = "ssot_notice"
-excluded_paths = []
+# This upstream workflow is JSON-formatted; the shared checksum verifies its source.
+excluded_paths = [".bijux/shared/bijux-gh/workflows/release-foundation-image.yml"]
