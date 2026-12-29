@@ -4,6 +4,9 @@
 from __future__ import annotations
 
 from importlib import import_module
+from pathlib import Path
+import sys
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
@@ -39,6 +42,55 @@ def test_positions_to_backbone_pdb_smoke() -> None:
     pdb = provider._positions_to_backbone_pdb(sequence, positions, plddt)
     assert "ATOM" in pdb
     assert "ENDMDL" in pdb
+
+
+def test_positions_to_backbone_pdb_uses_atom37_oxygen() -> None:
+    provider = LocalESMFoldProvider.__new__(LocalESMFoldProvider)
+    positions = torch.zeros((1, 37, 3))
+    positions[0, 3] = torch.tensor([3.0, 3.0, 3.0])  # CB
+    positions[0, 4] = torch.tensor([4.0, 4.0, 4.0])  # O
+
+    pdb = provider._positions_to_backbone_pdb("A", positions, torch.tensor([0.9]))
+    oxygen = next(line for line in pdb.splitlines() if line[12:16].strip() == "O")
+
+    assert tuple(float(oxygen[i : i + 8]) for i in (30, 38, 46)) == (4.0, 4.0, 4.0)
+
+
+def test_model_loader_uses_published_default_revision(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    calls: list[tuple[str, str]] = []
+
+    class Tokenizer:
+        @classmethod
+        def from_pretrained(cls, source: str, **kwargs: Any) -> Any:
+            calls.append((source, kwargs["revision"]))
+            return object()
+
+    class Model:
+        @classmethod
+        def from_pretrained(cls, source: str, **kwargs: Any) -> Any:
+            calls.append((source, kwargs["revision"]))
+            return cls()
+
+        def to(self, _device: str) -> Any:
+            return self
+
+    monkeypatch.setitem(
+        sys.modules,
+        "transformers",
+        SimpleNamespace(EsmTokenizer=Tokenizer, EsmForProteinFolding=Model),
+    )
+    monkeypatch.delenv("ESMFOLD_REVISION", raising=False)
+    monkeypatch.delenv("HF_TOKEN", raising=False)
+    provider = LocalESMFoldProvider(model_path=str(tmp_path / "absent"))
+
+    provider._load_model()
+
+    assert calls == [
+        ("facebook/esmfold_v1", "75a3841ee059df2bf4d56688166c8fb459ddd97a"),
+        ("facebook/esmfold_v1", "75a3841ee059df2bf4d56688166c8fb459ddd97a"),
+    ]
 
 
 def test_positions_to_backbone_pdb_invalid_shape() -> None:
