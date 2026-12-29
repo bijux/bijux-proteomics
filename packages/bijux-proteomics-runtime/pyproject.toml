@@ -93,9 +93,9 @@ test = [
   "httpx>=0.27.0,<1.0",
 ]
 local-esmfold = [
-  "transformers>=5.0.0rc3",
+  "transformers>=5.25.0",
   "tokenizers>=0.14",
-  "einops>=0.7",
+  "einops>=0.8.2",
 ]
 local-rosettafold = []
 nl = [

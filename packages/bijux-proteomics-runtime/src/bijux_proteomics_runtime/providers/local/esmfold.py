@@ -96,7 +96,7 @@ class LocalESMFoldProvider(BaseProvider):
                 hf_revision = (
                     self.revision
                     or os.getenv("ESMFOLD_REVISION")
-                    or "c231ea555c5fd3b4d91b0760351599c726541754"  # Pinned commit SHA for security
+                    or "75a3841ee059df2bf4d56688166c8fb459ddd97a"  # Pinned model revision
                 )
                 self.tokenizer = EsmTokenizer.from_pretrained(  # nosec B615
                     load_from,
@@ -202,8 +202,8 @@ class LocalESMFoldProvider(BaseProvider):
                 code="INVALID_OUTPUT_SHAPE",
             )
 
-        # Use the first 4 atoms as N, CA, C, O (true for atom14/atom37 layouts)
-        backbone_idx = (0, 1, 2, 3)
+        # Atom37 places CB before O; atom14 and backbone-only arrays do not.
+        backbone_idx = (0, 1, 2, 4) if n_atoms == 37 else (0, 1, 2, 3)
         atom_names = ["N", "CA", "C", "O"]
         atom_elements = ["N", "C", "C", "O"]
 

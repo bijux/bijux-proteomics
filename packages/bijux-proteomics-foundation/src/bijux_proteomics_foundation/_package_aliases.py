@@ -58,7 +58,7 @@ class _ImportAliasLoader(Loader):
         self._alias_name = alias_name
         self._canonical_name = canonical_name
 
-    def create_module(self, spec: ModuleSpec) -> ModuleType:
+    def create_module(self, spec: ModuleSpec) -> ModuleType:  # noqa: F841
         """Instantiate the canonical module for the alias import."""
 
         module = import_module(self._canonical_name)

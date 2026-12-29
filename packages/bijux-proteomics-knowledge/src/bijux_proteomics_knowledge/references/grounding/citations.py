@@ -46,7 +46,7 @@ class CitationRecord(JsonModel):
 
     @field_validator("retrieval_trace")
     @classmethod
-    def _strip_retrieval_trace(cls, value: tuple[str, ...]) -> tuple[str, ...]:
+    def _strip_retrieval_trace(cls, value: tuple[str, ...]) -> tuple[str, ...]:  # noqa: F841
         cleaned = tuple(item.strip() for item in value if item.strip())
         if not cleaned:
             raise ValueError("retrieval_trace requires at least one non-blank value")

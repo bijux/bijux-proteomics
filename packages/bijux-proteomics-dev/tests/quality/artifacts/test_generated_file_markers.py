@@ -103,3 +103,23 @@ def test_generated_file_marker_policy_allows_excluded_manual_files(
 def test_live_generated_file_marker_policy_passes() -> None:
     assert build_generated_file_marker_violations() == ()
     assert run(check=True) == 0
+
+
+def test_shared_json_workflow_exception_does_not_exempt_other_workflows(
+    tmp_path: Path,
+) -> None:
+    workflow_dir = tmp_path / ".bijux/shared/bijux-gh/workflows"
+    workflow_dir.mkdir(parents=True)
+    (workflow_dir / "release-foundation-image.yml").write_text("{}\n", encoding="utf-8")
+    (workflow_dir / "other.yml").write_text("{}\n", encoding="utf-8")
+
+    violations = build_generated_file_marker_violations(
+        load_generated_file_marker_policy(), repo_root=tmp_path
+    )
+
+    assert [(item.relative_path, item.code) for item in violations] == [
+        (
+            ".bijux/shared/bijux-gh/workflows/other.yml",
+            "missing-generated-file-marker",
+        )
+    ]

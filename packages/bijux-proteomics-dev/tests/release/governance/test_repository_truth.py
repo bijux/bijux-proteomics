@@ -54,7 +54,7 @@ def test_repository_truth_report_blocks_fake_backed_runtime_authority(
     )
     monkeypatch.setattr(
         "bijux_proteomics_dev.release.governance.repository_truth.compare_ranking_policies_against_benchmark_corpus",
-        lambda legacy, flagship: SimpleNamespace(
+        lambda legacy, flagship: SimpleNamespace(  # noqa: F841
             decision_improved=True,
             corpus_id="mock-corpus",
         ),
@@ -129,7 +129,7 @@ def test_repository_truth_report_blocks_workflow_authority_doc_drift(
     )
     monkeypatch.setattr(
         "bijux_proteomics_dev.release.governance.repository_truth.compare_ranking_policies_against_benchmark_corpus",
-        lambda legacy, flagship: SimpleNamespace(
+        lambda legacy, flagship: SimpleNamespace(  # noqa: F841
             decision_improved=True,
             corpus_id="mock-corpus",
         ),
@@ -191,7 +191,7 @@ def test_repository_truth_report_blocks_acceptance_claim_drift(
     )
     monkeypatch.setattr(
         "bijux_proteomics_dev.release.governance.repository_truth.compare_ranking_policies_against_benchmark_corpus",
-        lambda legacy, flagship: SimpleNamespace(
+        lambda legacy, flagship: SimpleNamespace(  # noqa: F841
             decision_improved=True,
             corpus_id="mock-corpus",
         ),
@@ -285,7 +285,7 @@ def test_repository_truth_report_blocks_decision_grade_intelligence_without_audi
     )
     monkeypatch.setattr(
         "bijux_proteomics_dev.release.governance.repository_truth.compare_ranking_policies_against_benchmark_corpus",
-        lambda legacy, flagship: SimpleNamespace(
+        lambda legacy, flagship: SimpleNamespace(  # noqa: F841
             decision_improved=True,
             corpus_id="mock-corpus",
         ),
@@ -372,7 +372,7 @@ def test_repository_truth_report_blocks_lab_consequence_without_outcome_evidence
     )
     monkeypatch.setattr(
         "bijux_proteomics_dev.release.governance.repository_truth.compare_ranking_policies_against_benchmark_corpus",
-        lambda legacy, flagship: SimpleNamespace(
+        lambda legacy, flagship: SimpleNamespace(  # noqa: F841
             decision_improved=True,
             corpus_id="mock-corpus",
         ),
@@ -466,7 +466,7 @@ def test_repository_truth_report_blocks_consequence_chain_drift(
     )
     monkeypatch.setattr(
         "bijux_proteomics_dev.release.governance.repository_truth.compare_ranking_policies_against_benchmark_corpus",
-        lambda legacy, flagship: SimpleNamespace(
+        lambda legacy, flagship: SimpleNamespace(  # noqa: F841
             decision_improved=True,
             corpus_id="mock-corpus",
         ),
@@ -568,7 +568,7 @@ def test_repository_truth_report_blocks_public_scrutiny_drift(
     )
     monkeypatch.setattr(
         "bijux_proteomics_dev.release.governance.repository_truth.compare_ranking_policies_against_benchmark_corpus",
-        lambda legacy, flagship: SimpleNamespace(
+        lambda legacy, flagship: SimpleNamespace(  # noqa: F841
             decision_improved=True,
             corpus_id="mock-corpus",
         ),
@@ -663,7 +663,7 @@ def test_repository_truth_report_blocks_public_artifact_governance_drift(
     )
     monkeypatch.setattr(
         "bijux_proteomics_dev.release.governance.repository_truth.compare_ranking_policies_against_benchmark_corpus",
-        lambda legacy, flagship: SimpleNamespace(
+        lambda legacy, flagship: SimpleNamespace(  # noqa: F841
             decision_improved=True,
             corpus_id="mock-corpus",
         ),

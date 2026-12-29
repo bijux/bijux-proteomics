@@ -39,7 +39,7 @@ class _CollectedTestItem(Protocol):
     def iter_markers(self) -> Iterable[_PytestMarker]:
         """Yield the markers already attached to the collected test item."""
 
-    def add_marker(self, marker: object) -> None:
+    def add_marker(self, marker: object) -> None:  # noqa: F841
         """Attach one derived marker to the collected test item."""
 
 

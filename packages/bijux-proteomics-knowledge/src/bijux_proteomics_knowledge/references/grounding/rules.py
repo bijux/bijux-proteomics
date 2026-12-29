@@ -49,7 +49,7 @@ class ScientificRuleReference(JsonModel):
         "retrieval_trace",
     )
     @classmethod
-    def _strip_blank_values(cls, value: tuple[str, ...]) -> tuple[str, ...]:
+    def _strip_blank_values(cls, value: tuple[str, ...]) -> tuple[str, ...]:  # noqa: F841
         cleaned = tuple(item.strip() for item in value if item.strip())
         if value and not cleaned:
             raise ValueError("tuple fields must not contain only blank values")

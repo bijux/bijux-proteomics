@@ -47,7 +47,7 @@ class PtmPhosphataseSubstrateAnnotation(JsonModel):
     site_id: str | None = Field(default=None, min_length=1)
     substrate_protein_id: str | None = Field(default=None, min_length=1)
 
-    def model_post_init(self, __context: object) -> None:
+    def model_post_init(self, __context: object) -> None:  # noqa: F841
         if self.site_id is None and self.substrate_protein_id is None:
             raise ValueError(
                 "phosphatase substrate annotations require site_id or substrate_protein_id"

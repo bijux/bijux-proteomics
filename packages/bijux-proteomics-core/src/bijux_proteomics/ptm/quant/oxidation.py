@@ -33,7 +33,7 @@ class PtmOxidizedPeptideObservation(JsonModel):
     oxidized_methionine_count: int = Field(..., ge=0)
     site_localized: bool = False
 
-    def model_post_init(self, __context: object) -> None:
+    def model_post_init(self, __context: object) -> None:  # noqa: F841
         if self.oxidized_methionine_count > self.methionine_count:
             raise ValueError(
                 "oxidized peptide observations require oxidized_methionine_count <= methionine_count"
