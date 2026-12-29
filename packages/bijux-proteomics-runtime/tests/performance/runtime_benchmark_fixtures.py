@@ -269,7 +269,7 @@ def build_medium_local_bundle_workspace(base_dir: Path) -> RunWorkspace:
         workflow_family="sequence_to_digest",
         candidate_id="bundle-benchmark-medium-1-c0",
     )
-    summary = {
+    summary: dict[str, object] = {
         "run_id": context.run_id,
         "candidate_id": "bundle-benchmark-medium-1-c0",
         "command": "run",
