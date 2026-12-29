@@ -1,5 +1,10 @@
 # Changelog
 
+### [#369](https://github.com/bijux/bijux-proteomics/pull/369) — qualify proteomics dependencies
+
+- Update model, locking, documentation and OpenAPI dependencies.
+- Adopt the accepted shared workflow and documentation authority; model inference remains unverified.
+
 This file records notable repository-level changes for `bijux-proteomics`.
 
 It does not replace package-level release history. Versioning and package-local
