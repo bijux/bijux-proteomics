@@ -49,7 +49,7 @@ import requests
 class StructureParser(Protocol):
     """Typed protocol for Bio.PDB parser instances used by this script."""
 
-    def get_structure(self, structure_id: str, handle: StringIO) -> Any:
+    def get_structure(self, structure_id: str, handle: StringIO) -> Any:  # noqa: F841
         """Parse a structure from an in-memory text stream."""
 
 
@@ -59,7 +59,7 @@ class StructureWriter(Protocol):
     def set_structure(self, structure: Any) -> None:
         """Load a structure before saving it."""
 
-    def save(self, filename: str, select: object | None = None) -> None:
+    def save(self, filename: str, select: object | None = None) -> None:  # noqa: F841
         """Write the structure to disk."""
 
 

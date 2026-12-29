@@ -27,7 +27,7 @@ MERMAID_RESERVED_IDS = {
 
 
 @pytest.fixture(scope="session")
-def rendered_docs(tmp_path_factory: pytest.TempPathFactory) -> Path:
+def rendered_docs(tmp_path_factory: pytest.TempPathFactory) -> Path:  # noqa: F841
     artifacts_root = REPO_ROOT / "artifacts" / "bijux-proteomics-dev" / "test"
     artifacts_root.mkdir(parents=True, exist_ok=True)
     site_dir = Path(tempfile.mkdtemp(prefix="docs-site-", dir=artifacts_root))

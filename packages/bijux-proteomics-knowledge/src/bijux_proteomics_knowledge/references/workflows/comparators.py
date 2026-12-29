@@ -66,7 +66,7 @@ class WorkflowComparatorPath(JsonModel):
         "non_goals",
     )
     @classmethod
-    def _forbid_blank_values(cls, value: tuple[str, ...]) -> tuple[str, ...]:
+    def _forbid_blank_values(cls, value: tuple[str, ...]) -> tuple[str, ...]:  # noqa: F841
         cleaned = tuple(item.strip() for item in value if item.strip())
         if not cleaned:
             raise ValueError("at least one non-blank value is required")

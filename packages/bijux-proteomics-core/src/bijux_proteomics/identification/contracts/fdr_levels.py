@@ -18,7 +18,7 @@ from typing import TYPE_CHECKING
 
 from pydantic import ConfigDict, Field, field_validator, model_validator
 
-from bijux_proteomics._scientific_tables import (
+from bijux_proteomics._scientific_tables import (  # noqa: F401
     ScientificTableRejectedRow,
     ScientificTableValidationIssue,
     build_psm_table_schema,

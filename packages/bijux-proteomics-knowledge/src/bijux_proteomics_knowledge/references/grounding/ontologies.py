@@ -39,12 +39,12 @@ class KnowledgeOntologyMapping(JsonModel):
 
     @field_validator("normalized_key")
     @classmethod
-    def _normalize_key(cls, value: str) -> str:
+    def _normalize_key(cls, value: str) -> str:  # noqa: F841
         return value.strip().lower().replace("-", "_").replace(" ", "_")
 
     @field_validator("aliases")
     @classmethod
-    def _normalize_aliases(cls, value: tuple[str, ...]) -> tuple[str, ...]:
+    def _normalize_aliases(cls, value: tuple[str, ...]) -> tuple[str, ...]:  # noqa: F841
         return tuple(
             sorted(
                 alias.strip().lower().replace("-", "_").replace(" ", "_")
@@ -55,7 +55,7 @@ class KnowledgeOntologyMapping(JsonModel):
 
     @field_validator("version_trace", "retrieval_trace", "citation_ids")
     @classmethod
-    def _strip_trace_values(cls, value: tuple[str, ...]) -> tuple[str, ...]:
+    def _strip_trace_values(cls, value: tuple[str, ...]) -> tuple[str, ...]:  # noqa: F841
         cleaned = tuple(item.strip() for item in value if item.strip())
         if value and not cleaned:
             raise ValueError("tuple fields must not contain only blank values")

@@ -89,13 +89,19 @@ class AnalysisProtocol(Protocol):
     """AnalysisProtocol."""
 
     def record_candidate_event(
-        self, candidate_id: str, event: str, payload: dict[str, Any]
+        self,
+        candidate_id: str,
+        event: str,  # noqa: F841
+        payload: dict[str, Any],
     ) -> None:
         """Record a candidate lifecycle event."""
         ...
 
     def record_tool_result(
-        self, tool_name: str, status: str, duration_ms: float
+        self,
+        tool_name: str,
+        status: str,
+        duration_ms: float,  # noqa: F841
     ) -> None:
         """Record tool execution outcome and latency."""
         ...

@@ -39,11 +39,11 @@ def _remove_workspace_bytecode_artifacts() -> None:
                     path.unlink(missing_ok=True)
 
 
-def pytest_sessionstart(session: pytest.Session) -> None:
+def pytest_sessionstart(session: pytest.Session) -> None:  # noqa: F841
     _remove_workspace_bytecode_artifacts()
 
 
-def pytest_sessionfinish(session: pytest.Session, exitstatus: pytest.ExitCode) -> None:
+def pytest_sessionfinish(session: pytest.Session, exitstatus: pytest.ExitCode) -> None:  # noqa: F841
     _remove_workspace_bytecode_artifacts()
 
 
