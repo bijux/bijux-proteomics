@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from typing import cast
 
 import numpy as np
 
@@ -72,7 +73,9 @@ def build_sample_scores_and_member_contributions(
                         float(
                             np.mean(
                                 [
-                                    protein_scores[(protein_ref, sample_id)]
+                                    cast(
+                                        float, protein_scores[(protein_ref, sample_id)]
+                                    )
                                     for protein_ref in observed_protein_refs
                                 ]
                             )

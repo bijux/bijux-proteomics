@@ -10,6 +10,7 @@ from enum import StrEnum
 from io import StringIO
 import math
 from pathlib import Path
+from typing import cast
 
 import numpy as np
 from pydantic import ConfigDict, Field
@@ -485,7 +486,7 @@ def _z_score_row(values: np.ndarray) -> np.ndarray:
     std = float(np.std(values))
     if std == 0.0:
         return np.zeros_like(values, dtype=float)
-    return (values - mean) / std
+    return cast(np.ndarray, (values - mean) / std)
 
 
 def _sample_metadata_lookup(

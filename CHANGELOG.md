@@ -4,6 +4,7 @@
 
 - Update model, locking, documentation and OpenAPI dependencies.
 - Annotate the runtime benchmark summary for the shared type checker.
+- Clarify types for observed activity scores and heatmap normalization.
 - Adopt the accepted shared workflow and documentation authority; model inference remains unverified.
 
 This file records notable repository-level changes for `bijux-proteomics`.
