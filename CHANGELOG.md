@@ -3,6 +3,7 @@
 ### [#369](https://github.com/bijux/bijux-proteomics/pull/369) — qualify proteomics dependencies
 
 - Update model, locking, documentation and OpenAPI dependencies.
+- Annotate the runtime benchmark summary for the shared type checker.
 - Adopt the accepted shared workflow and documentation authority; model inference remains unverified.
 
 This file records notable repository-level changes for `bijux-proteomics`.
