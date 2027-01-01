@@ -1,5 +1,10 @@
 # Changelog
 
+### [#370](https://github.com/bijux/bijux-proteomics/pull/370) — UI source documentation publication
+
+- Use the accepted UI v1 renderer and generated GitHub Pages caller for Proteomics documentation.
+- Qualify the production artifact from source while retaining product-owned content and routes.
+
 ### [#369](https://github.com/bijux/bijux-proteomics/pull/369) — qualify proteomics dependencies
 
 - Update model, locking, documentation and OpenAPI dependencies.
